@@ -8,7 +8,7 @@ local script_dir = config_dir .. "/scripts"
 
 -- monitor names
 local monitor_1 = "DP-1"
-local monitor_2 = "HDMI-A-1"
+local monitor_2 = "DP-2"
 
 --------------------------------
 ------- UTILITY FUNCTIONS ------
@@ -33,13 +33,16 @@ hl.env("MONITOR2", monitor_2)
 
 hl.monitor({
 	output = monitor_1,
-	mode = "2560x1440@144Hz",
+	mode = "3840x2160@240Hz",
+	scale = 1.5,
+	vrr = 2,
 	position = "0x0",
 })
 hl.monitor({
 	output = monitor_2,
-	mode = "1920x1080@60Hz",
-	position = "2560x360",
+	mode = "2560x1440@144Hz",
+	vrr = 2,
+	position = "auto",
 })
 ---------------------
 ---- MY PROGRAMS ----
@@ -56,6 +59,8 @@ local menu = "wofi"
 -------------------
 
 hl.on("hyprland.start", function()
+	-- Pass Proton defaults to apps launched through systemd/UWSM.
+	hl.exec_cmd("systemctl --user import-environment PROTON_ENABLE_WAYLAND PROTON_FORCE_HDR")
 	-- clipboard history
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -79,8 +84,10 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 -- editor
 hl.env("EDITOR", "nvim")
 
--- experimential steam settings (requires using Proton-Experimential)
+-- Proton defaults; unsupported builds ignore these variables.
 hl.env("PROTON_ENABLE_WAYLAND", "1")
+-- Advertise HDR even when the desktop is SDR; use HDR games on DP-1.
+hl.env("PROTON_FORCE_HDR", "1")
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -192,6 +199,9 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = false, -- If true disables the random hyprland logo / anime girl background. :(
+	},
+	xwayland = {
+		force_zero_scaling = true,
 	},
 })
 
@@ -391,8 +401,10 @@ hl.bind(
 	{ locked = true, ignore_mods = true }
 )
 
+-- Discord toggles
 hl.bind("ALT + D", hl.dsp.global("discord:discord-toggle-deafen"))
 hl.bind("ALT + M", hl.dsp.global("discord:discord-toggle-mute"))
+
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
