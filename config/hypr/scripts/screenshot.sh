@@ -5,7 +5,7 @@ set -e
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 SCREENSHOT_DIR="$HOME/Pictures/screenshots"
-SCREENSHOT_PATH="$SCREENSHOT_DIR/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"
+SCREENSHOT_PATH="$SCREENSHOT_DIR/screenshot_$(date +%Y-%m-%d_%H:%M:%S).png"
 
 if [[ "$#" != 1 ]]; then
   echo "Missing subcommand 'active', 'screen' or 'area'" >&2
@@ -23,4 +23,3 @@ if [[ "$1" != "active" && "$1" != "screen" && "$1" != "area" ]]; then
 fi
 
 "$SCRIPT_DIR/grimblast.sh" --notify --freeze --annotate copysave "$1" "$SCREENSHOT_PATH"
-# "$SCRIPT_DIR/grimblast.sh" --notify --freeze copysave "$1" "$SCREENSHOT_PATH"
