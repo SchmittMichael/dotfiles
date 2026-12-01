@@ -162,7 +162,7 @@ class Planner:
     def _apply_status(self) -> None:
         for reason, links in self.failures.items():
             for link in links:
-                print(f"{reason.name}: {link}")
+                print(f"{reason.pretty}: {link}")
         print()
 
         for link in self.actions:
