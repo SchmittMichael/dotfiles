@@ -34,10 +34,12 @@ hl.env("MONITOR2", monitor_2)
 hl.monitor({
 	output = monitor_1,
 	mode = "3840x2160@240Hz",
-	scale = 1.5,
 	vrr = 2,
 	position = "0x0",
+	scale = 1.5,
+	bitdepth = 10,
 })
+
 hl.monitor({
 	output = monitor_2,
 	mode = "2560x1440@144Hz",
@@ -449,6 +451,9 @@ hl.window_rule({
 	float = true,
 	fullscreen = false,
 })
+
+-- hdr unconfigured looks washed auto, also you need to enable fullscreen before watching videos
+hl.window_rule({ match = { class = "brave-origin" }, no_auto_hdr = true })
 
 -- Uni apps specific window rules (not tracked by git)
 require("uni_windowrules")
