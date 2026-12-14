@@ -5,6 +5,8 @@ prompt=Search
 width=500
 
 # settings
+# Keep Wofi above fullscreen windows.
+layer=overlay
 term=alacritty
 insensitive=true
 no_actions=true # maybe turn off
