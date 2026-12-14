@@ -16,6 +16,7 @@
 
     "hyprland/language",
     "wireplumber",
+    "custom/idle-mode",
     "custom/nightlight",
 
     "network",
@@ -81,6 +82,18 @@
     "format": " ",
     "on-click": "systemctl sleep",
     "tooltip-format": "Sleep",
+  },
+  "custom/idle-mode": {
+    "format": "{icon}\u2009",
+    "format-icons": {
+      "suspend": "󰒲",
+      "screen": "󰍺",
+      "off": "󰍹",
+    },
+    "exec": "\"$HOME/.config/waybar/scripts/idle-mode.sh\" info",
+    "interval": 3,
+    "return-type": "json",
+    "on-click": "\"$HOME/.config/waybar/scripts/idle-mode.sh\" cycle",
   },
   "custom/nightlight": {
     "format": "{icon} ",

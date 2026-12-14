@@ -21,6 +21,7 @@
 #tray,
 #language,
 #wireplumber,
+#custom-idle-mode,
 #custom-nightlight,
 #network,
 #memory,
@@ -35,19 +36,18 @@
     color 0.5s ease;
 }
 
-/* #network, */
 #memory,
 #custom-gpu,
-#cpu,
-#custom-temperature {
-  min-width: 55px;
-  padding: 0 10px 0 10px;
+#custom-temperature,
+#cpu {
+  padding: 0 5px;
 }
 
 #tray:hover,
 #clock:hover,
 #language:hover,
 #wireplumber:hover,
+#custom-idle-mode:hover,
 #custom-nightlight:hover,
 #network:hover,
 #memory:hover,
@@ -107,9 +107,13 @@ box:hover > #custom-sleep {
 }
 
 #network {
-  padding-left: 15px;
+  padding: 0 5px 0 15px;
   color: #a3b9c9;
   animation: none;
+}
+
+#network.wifi {
+  min-width: 64px;
 }
 
 #network.disconnected {
@@ -133,6 +137,7 @@ box:hover > #custom-sleep {
 }
 
 #memory {
+  min-width: 90px;
   color: #b2c8b2;
 }
 
@@ -141,6 +146,7 @@ box:hover > #custom-sleep {
 }
 
 #custom-gpu {
+  min-width: 72px;
   color: #e4b8b8;
 }
 
@@ -149,6 +155,7 @@ box:hover > #custom-sleep {
 }
 
 #cpu {
+  min-width: 64px;
   color: #d8c1a3;
 }
 
@@ -157,6 +164,7 @@ box:hover > #custom-sleep {
 }
 
 #custom-temperature {
+  min-width: 64px;
   color: #c7b2c8;
 }
 

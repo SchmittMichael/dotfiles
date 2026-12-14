@@ -8,7 +8,7 @@ Personal Hyprland desktop configuration using the Lua API. with a dwindle
 | --------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `hyprland.lua`        | Monitors, appearance, input, startup commands, keybindings, and window rules.                                |
 | `uni_windowrules.lua` | Window rules for university subject specific apps                                                            |
-| `hypridle.conf`       | Turns displays off after 5 minutes and suspends after 10 minutes of inactivity; restores displays on resume. |
+| `hypridle.conf`       | Idle timers for display off (150 seconds) and suspend (10 minutes); cycle modes with the Waybar idle button. |
 | `hyprlock.conf`       | Lock-screen appearance, including time, date, avatar, and password input.                                    |
 | `hyprpaper.conf`      | Wallpaper settings for both monitors.                                                                        |
 | `swaync.conf`         | Hyprland layer rules for SwayNC blur, not SwayNC's own configuration.                                        |
