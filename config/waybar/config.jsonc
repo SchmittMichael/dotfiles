@@ -1,5 +1,5 @@
 {
-  "layer": "top",
+  "layer": "bottom",
   "position": "top",
   "margin-top": 5,
   "relaod_style_on_change": true,
