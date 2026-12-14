@@ -26,8 +26,8 @@
 #network,
 #memory,
 #custom-gpu,
-#custom-temperature,
 #cpu,
+#custom-temperature,
 #custom-notification {
   padding: 0 10px 0 10px;
   background-color: @background;
@@ -38,25 +38,9 @@
 
 #memory,
 #custom-gpu,
-#custom-temperature,
-#cpu {
+#cpu,
+#custom-temperature {
   padding: 0 5px;
-}
-
-#tray:hover,
-#clock:hover,
-#language:hover,
-#wireplumber:hover,
-#custom-idle-mode:hover,
-#custom-nightlight:hover,
-#network:hover,
-#memory:hover,
-#custom-gpu:hover,
-#cpu:hover,
-#custom-temperature:hover,
-#custom-notification:hover {
-  /* background-color: @hover; */
-  color: white;
 }
 
 #workspaces,
@@ -91,21 +75,6 @@
   border-radius: 0 10px 10px 0;
 }
 
-#custom-power:hover,
-box:hover > #custom-power {
-  color: #e34b4b;
-}
-
-#custom-reboot:hover,
-box:hover > #custom-reboot {
-  color: #e69138;
-}
-
-#custom-sleep:hover,
-box:hover > #custom-sleep {
-  color: #4a90b5;
-}
-
 #network {
   padding: 0 5px 0 15px;
   color: #a3b9c9;
@@ -132,17 +101,9 @@ box:hover > #custom-sleep {
   }
 }
 
-#network:hover {
-  color: #70b8e0;
-}
-
 #memory {
   min-width: 90px;
   color: #b2c8b2;
-}
-
-#memory:hover {
-  color: #82c982;
 }
 
 #custom-gpu {
@@ -150,26 +111,14 @@ box:hover > #custom-sleep {
   color: #e4b8b8;
 }
 
-#custom-gpu:hover {
-  color: #f05555;
-}
-
 #cpu {
   min-width: 64px;
   color: #d8c1a3;
 }
 
-#cpu:hover {
-  color: #e8a04d;
-}
-
 #custom-temperature {
   min-width: 64px;
   color: #c7b2c8;
-}
-
-#custom-temperature:hover {
-  color: #d182d8;
 }
 
 #workspaces button:hover {
@@ -178,4 +127,57 @@ box:hover > #custom-sleep {
 
 #workspaces button.active {
   background-color: @active-workspace;
+}
+
+box:hover > #custom-power {
+  color: #e34b4b;
+}
+
+box:hover > #custom-reboot {
+  color: #e69138;
+}
+
+box:hover > #custom-sleep {
+  color: #4a90b5;
+}
+
+#clock:hover,
+#tray:hover,
+#language:hover,
+#wireplumber:hover,
+box:hover > #custom-idle-mode,
+box:hover > #custom-nightlight {
+  color: white;
+}
+
+#network:hover {
+  color: #70b8e0;
+}
+
+#memory:hover {
+  color: #82c982;
+}
+
+#custom-gpu:hover {
+  color: white;
+}
+
+box:hover > #custom-gpu {
+  color: #f05555;
+}
+
+#cpu:hover {
+  color: #e8a04d;
+}
+
+#custom-temperature:hover {
+  color: white;
+}
+
+box:hover > #custom-temperature {
+  color: #d182d8;
+}
+
+#custom-notification:hover {
+  color: white;
 }

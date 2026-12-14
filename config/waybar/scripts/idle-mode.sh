@@ -58,8 +58,7 @@ cycle_mode() {
 case "${1:-}" in
   info)
     read_active_mode
-    printf '{"alt":"%s","tooltip":"%s\\nClick to cycle idle modes"}\n' \
-      "$mode" "${labels[$mode]}"
+    printf '{"alt":"%s","tooltip":"%s"}\n' "$mode" "${labels[$mode]}"
     ;;
   cycle)
     cycle_mode
