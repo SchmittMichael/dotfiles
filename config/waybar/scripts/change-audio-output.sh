@@ -27,8 +27,18 @@ pactl list short sink-inputs | awk '{print $1}' | while read -r input; do
 done
 
 name=$(
-  pactl --format=json list sinks |
-    jq -r --arg cur "$next" '.[] | select(.name == $cur) | .properties."alsa.name"'
+  pactl --format=json list |
+    jq -r --arg next "$next" '
+      . as $audio
+      | $audio.sinks[] | select(.name == $next)
+      | . as $sink
+      | first(
+          $audio.cards[]
+          | select(.name == $sink.properties."device.name")
+          | .ports[$sink.active_port // ""].properties."device.product.name"
+          | select(. != null and . != "")
+        ) // $sink.properties."alsa.name" // $sink.description // $next
+    '
 )
 
 notify-send -e \
