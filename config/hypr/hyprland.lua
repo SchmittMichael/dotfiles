@@ -66,8 +66,6 @@ hl.on("hyprland.start", function()
 	-- clipboard history
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
-	-- nightlight persistence
-	hl.exec_cmd(config_dir .. "/waybar/scripts/bluelighttoggle.sh startup")
 	-- gtk settings (probably unecessary)
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'")
