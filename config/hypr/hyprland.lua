@@ -44,7 +44,7 @@ hl.monitor({
 	output = monitor_2,
 	mode = "2560x1440@144Hz",
 	vrr = 2,
-	position = "auto",
+	position = "2560x0",
 })
 ---------------------
 ---- MY PROGRAMS ----
