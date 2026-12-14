@@ -1,68 +1,49 @@
 #!/bin/bash
 
-TEMPERATURE=4000
-STATE_DIR="$HOME/.local/state/bluelighttoggle"
-STATE_FILE="$STATE_DIR/ACTIVE"
-PID=$(pgrep -x hyprsunset)
+set -euo pipefail
+
+service=hyprsunset.service
+
+service_is_active() {
+  systemctl --user is-active --quiet "$service"
+}
+
+lock_changes() {
+  exec 9>"${XDG_RUNTIME_DIR:-/run/user/$UID}/bluelighttoggle.lock" && flock 9
+}
 
 get_info() {
   local alt tooltip
 
-  if [ -z "$PID" ]; then
-    tooltip="Enable nightlight"
-    alt="disabled"
-  else
+  if service_is_active; then
     tooltip="Disable nightlight"
     alt="enabled"
+  else
+    tooltip="Enable nightlight"
+    alt="disabled"
   fi
 
-  printf '{"alt": "%s", "tooltip": "%s"}' "$alt" "$tooltip"
-}
-
-enable_bluelight() {
-  hyprsunset -t $TEMPERATURE &
-  echo "hyprsunset started with temperature $TEMPERATURE"
-
-  if [ ! -d "$STATE_DIR" ]; then
-    mkdir -p "$STATE_DIR"
-  fi
-  touch "$STATE_FILE"
-}
-
-disable_bluelight() {
-  kill "$PID"
-  echo "hyprsunset stopped"
-
-  if [ -f "$STATE_FILE" ]; then
-    rm "$STATE_FILE"
-  fi
+  printf '{"alt": "%s", "tooltip": "%s"}\n' "$alt" "$tooltip"
 }
 
 toggle_bluelight() {
-  if [ -z "$PID" ]; then
-    enable_bluelight
+  lock_changes
+  if service_is_active; then
+    systemctl --user disable --now "$service"
   else
-    disable_bluelight
+    systemctl --user enable --now "$service"
   fi
 }
 
-check_on_startup() {
-  if [ -f "$STATE_FILE" ]; then
-    enable_bluelight
-  fi
-}
-
-case $1 in
+case "${1:-}" in
   info)
     get_info
     ;;
   toggle)
     toggle_bluelight
     ;;
-  startup)
-    check_on_startup
-    ;;
   *)
-    echo "Unknown option '$1'. Use 'info', 'toggle' or 'startup'."
+    printf 'Usage: %s {info|toggle}\n' "$0" >&2
+    exit 2
     ;;
 esac
