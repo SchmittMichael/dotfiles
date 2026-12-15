@@ -9,6 +9,7 @@ local script_dir = config_dir .. "/scripts"
 -- monitor names
 local monitor_1 = "DP-1"
 local monitor_2 = "DP-2"
+local tv = "HDMI-A-1"
 
 --------------------------------
 ------- UTILITY FUNCTIONS ------
@@ -45,6 +46,13 @@ hl.monitor({
 	mode = "2560x1440@144Hz",
 	vrr = 2,
 	position = "2560x0",
+})
+
+hl.monitor({
+	output = tv,
+	mode = "1920x1080@60Hz",
+	position = "-1920x0",
+	scale = 1,
 })
 ---------------------
 ---- MY PROGRAMS ----
